@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MovieDB
+
+A movie discovery website built with Next.js, React, TypeScript, Tailwind CSS, and the TMDB API. The app lets users browse popular movies, search titles, explore categories, filter by genre, and view detailed movie pages with trailers, cast, and recommendations.
+
+## Features
+
+- Moving homepage hero slider using popular movie backgrounds
+- Popular, Top Rated, Upcoming, and Now Playing movie pages
+- Search movies from the navbar
+- Browse movies by genre
+- Movie detail pages with overview, rating, runtime, genres, status, trailer, top cast, and recommendations
+- Responsive navbar with active link states
+- Mobile navigation menu
+- Server-side API routes that proxy TMDB requests
+- Optimized remote image configuration for TMDB images
+
+## Tech Used
+
+- **Next.js 16**: App Router, route handlers, server/client components, and production builds
+- **React 19**: UI components and client-side interactivity
+- **TypeScript**: Typed movie, genre, video, and cast data
+- **Tailwind CSS 4**: Responsive styling and dark movie-site UI
+- **TMDB API**: Movie data, genres, credits, videos, recommendations, and search
+- **Next Image Config**: Allows images from `image.tmdb.org`
+
+## Pages
+
+- `/` - Homepage with hero slider and movie sections
+- `/popular` - Popular movies
+- `/top-rated` - Top rated movies
+- `/upcoming` - Upcoming movies
+- `/now-playing` - Movies currently playing
+- `/genres` - Genre browser with dynamic movie results
+- `/movie/[id]` - Movie details page
+
+## API Routes
+
+The website uses local API routes inside `app/api` to fetch data from TMDB:
+
+- `/api/movies` - Popular movies
+- `/api/movies/popular` - Popular movies
+- `/api/movies/top-rated` - Top rated movies
+- `/api/movies/upcoming` - Upcoming movies
+- `/api/movies/now-playing` - Now playing movies
+- `/api/movies/search?query=movie` - Search movies
+- `/api/movies/discover?genre=28` - Discover movies by genre
+- `/api/movies/[id]` - Movie details with credits, videos, and recommendations
+- `/api/genres` - Movie genre list
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file in the project root:
+
+```env
+TMDB_API_KEY=your_tmdb_api_key_here
+NEXT_PUBLIC_TMDB_API_KEY=your_tmdb_api_key_here
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Starts the development server.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Builds the app for production.
 
-## Deploy on Vercel
+```bash
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Starts the production server after building.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+This project uses the TMDB API but is not endorsed or certified by TMDB. You need your own TMDB API key for the API routes to work correctly.
